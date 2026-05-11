@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTRA_STRATEGIC_OS_V5</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+Arabic:wght@300;700&family=JetBrains+Mono:wght@300&display=swap');
+
+        :root {
+            --neon-red: #FF004C;
+            --bg-black: #050505;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: #fff;
+            font-family: 'Noto Sans Arabic', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .crt-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 50; background-size: 100% 3px, 3px 100%; pointer-events: none;
+        }
+
+        .cyber-border {
+            border: 1px solid rgba(255, 0, 76, 0.3);
+            position: relative;
+        }
+
+        @keyframes scroll-up {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50%); }
+        }
+
+        .feed-container {
+            height: 110px;
+            overflow: hidden;
+            mask-image: linear-gradient(transparent, black 20%, black 80%, transparent);
+        }
+
+        .feed-content {
+            animation: scroll-up 15s linear infinite;
+        }
+
+        .glitch-text {
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 2px 0 var(--neon-red);
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4">
+    <div class="crt-overlay"></div>
+
+    <!-- شاشة الحقن -->
+    <div id="injection" class="fixed inset-0 bg-black z-[100] hidden flex flex-col items-center justify-center">
+        <div class="w-64 h-1 bg-zinc-900 mb-4 overflow-hidden">
+            <div id="inject-bar" class="h-full bg-[#FF004C] w-0 transition-all duration-[1500ms]"></div>
+        </div>
+        <div class="font-mono text-[#FF004C] text-xs tracking-widest animate-pulse">ESTABLISHING_SECURE_LINK...</div>
+    </div>
+
+    <!-- STAGE 1: GATEWAY -->
+    <div id="stage-1" class="w-full max-w-md z-10">
+        <div class="cyber-border bg-[#0a0a0a] p-8 rounded-sm">
+            <div class="mb-6 border-r-2 border-red-600 pr-4">
+                <h1 class="text-2xl font-black glitch-text uppercase tracking-tighter">Access_Gateway</h1>
+                <p class="text-[10px] text-zinc-500 font-mono">STATUS: ENCRYPTED</p>
+            </div>
+            <div class="bg-red-950/20 border-r-4 border-red-600 p-4 mb-8">
+                <p class="text-sm text-gray-300 leading-relaxed">
+                    أنت محظوظ جداً لوصولك هنا. هذا النظام ليس متاحاً للعامة، والشيفرة التي بين يديك الآن هي نتاج أشهر من التشفير الاستراتيجي. <span class="text-red-500 font-bold">استخدمها بحكمة.</span>
+                </p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="id-input" maxlength="9" placeholder="ID: 000 000 000"
+                    class="w-full bg-black border border-zinc-800 p-4 text-center text-2xl font-mono tracking-[0.3em] outline-none focus:border-red-600 transition-all">
+                <button id="btn-1" class="w-full bg-zinc-900 border border-zinc-700 text-zinc-500 py-4 font-bold tracking-widest transition-all cursor-not-allowed">
+                    التحقق من الهوية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- STAGE 2: LICENSE & WARNING -->
+    <div id="stage-2" class="w-full max-w-md z-10 hidden">
+        <div class="cyber-border bg-[#0a0a0a] p-8">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-xs font-mono text-red-600 tracking-tighter italic">WARNING: AUTHORIZATION_REQUIRED</span>
+                <a href="https://t.me/A_L_8g" target="_blank" class="text-[10px] text-red-500 underline">الحصول على كود</a>
+            </div>
+
+            <div class="bg-red-600/10 border border-red-600/40 p-3 mb-6 text-center">
+                <p class="text-xs text-red-500 font-bold tracking-widest mb-1 uppercase">Operational Cost Alert</p>
+                <p class="text-lg font-black text-white italic">500 Credits / 500 EGP Per Round</p>
+            </div>
+
+            <input type="password" id="license-input" maxlength="10" placeholder="LICENSE KEY"
+                class="w-full bg-black border border-zinc-800 p-4 text-center text-xl font-mono outline-none focus:border-red-600 mb-4">
+            
+            <button id="btn-2" class="w-full bg-red-600 hover:bg-red-700 text-white py-4 font-bold shadow-[0_0_20px_rgba(255,0,76,0.3)]">
+                تفعيل البروتوكول
+            </button>
+        </div>
+    </div>
+
+    <!-- STAGE 3: THE COCKPIT -->
+    <div id="stage-3" class="w-full max-w-md h-[90vh] z-10 hidden flex flex-col justify-between py-6">
+        <div class="text-center">
+            <div class="font-mono text-[10px] text-zinc-600 tracking-[0.5em]">STRATEGIC TERMINAL V5.0</div>
+            <div id="timer-text" class="text-red-600 font-mono mt-1 text-2xl">01:00:00</div>
+        </div>
+
+        <div class="relative flex flex-col items-center">
+            <div class="absolute w-64 h-64 border border-red-600/10 rounded-full animate-pulse"></div>
+            <svg id="plane-svg" viewBox="0 0 24 24" class="w-32 h-32 text-red-600 drop-shadow-[0_0_20px_#FF004C] transition-all duration-500" fill="currentColor">
+                <path d="M21,16L21,14L13,9L13,3.5A1.5,1.5 0 0,0 11.5,2A1.5,1.5 0 0,0 10,3.5L10,9L2,14L2,16L10,13.5L10,18L8,19.5L8,21L11.5,20L15,21L15,19.5L13,18L13,13.5L21,16Z" />
+            </svg>
+            <div id="multiplier" class="text-7xl font-black italic mt-4 glitch-text">1.00x</div>
+        </div>
+
+        <div class="space-y-4">
+            <button id="scan-btn" class="w-full bg-transparent border-2 border-red-600 text-red-600 py-4 text-xl font-black italic hover:bg-red-600 hover:text-white transition-all">
+                بدء المسح الاستراتيجي
+            </button>
+            
+            <div class="feed-container border-t border-white/5 pt-2">
+                <div class="feed-content space-y-1" id="live-feed">
+                    <!-- JS ستملأ البيانات هنا -->
+                </div>
+            </div>
+
+            <div class="w-full bg-zinc-900 h-1">
+                <div id="progress-bar" class="h-full bg-red-600 w-full transition-all linear"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // توليد IDs عشوائية تماماً مكونة من 9 أرقام
+        const feed = document.getElementById('live-feed');
+        const generateFullRandomID = () => {
+            let id = "";
+            for(let i=0; i<9; i++) {
+                id += Math.floor(Math.random() * 10);
+            }
+            return id;
+        };
+        const generateWin = () => (Math.random() * (15.00 - 1.20) + 1.20).toFixed(2);
+        
+        let feedHTML = "";
+        for(let i=0; i<30; i++) {
+            feedHTML += `
+                <div class="flex justify-between px-6 text-[10px] font-mono opacity-60">
+                    <span class="text-zinc-400">ID: ${generateFullRandomID()}</span>
+                    <span class="text-red-500">WIN: x${generateWin()}</span>
+                    <span class="text-green-600 italic">SUCCESS</span>
+                </div>`;
+        }
+        feed.innerHTML = feedHTML + feedHTML; // التكرار لضمان حركة Loop لا نهائية
+
+        // منطق التنقل
+        async function runInjection(target) {
+            const overlay = document.getElementById('injection');
+            const bar = document.getElementById('inject-bar');
+            overlay.classList.remove('hidden');
+            setTimeout(() => { bar.style.width = '100%'; }, 10);
+            await new Promise(r => setTimeout(r, 1600));
+            overlay.classList.add('hidden');
+            bar.style.width = '0%';
+            document.querySelectorAll('body > div:not(.crt-overlay):not(#injection)').forEach(d => d.classList.add('hidden'));
+            document.getElementById(target).classList.remove('hidden');
+        }
+
+        const idInput = document.getElementById('id-input');
+        const btn1 = document.getElementById('btn-1');
+        idInput.oninput = (e) => {
+            const val = e.target.value.replace(/[^0-9]/g, ''); e.target.value = val;
+            const isValid = val.length === 9;
+            btn1.className = `w-full py-4 font-bold tracking-widest transition-all ${isValid ? 'bg-red-600 text-white cursor-pointer shadow-[0_0_15px_#FF004C]' : 'bg-zinc-900 text-zinc-500 cursor-not-allowed'}`;
+        };
+
+        btn1.onclick = () => idInput.value.length === 9 && runInjection('stage-2');
+
+        document.getElementById('btn-2').onclick = () => {
+            if(document.getElementById('license-input').value === "103331129") {
+                runInjection('stage-3');
+                startTimer();
+            } else {
+                alert("ERR: INCORRECT_LICENSE_KEY");
+            }
+        };
+
+        const scanBtn = document.getElementById('scan-btn');
+        const mult = document.getElementById('multiplier');
+        scanBtn.onclick = () => {
+            scanBtn.disabled = true;
+            mult.innerText = "WAIT";
+            setTimeout(() => {
+                mult.innerText = (Math.random() * 10 + 1.1).toFixed(2) + "x";
+                scanBtn.disabled = false;
+            }, 1100);
+        };
+
+        function startTimer() {
+            let time = 6000;
+            const text = document.getElementById('timer-text');
+            const bar = document.getElementById('progress-bar');
+            const interval = setInterval(() => {
+                time--;
+                if(time >= 0) {
+                    text.innerText = `00:${Math.floor(time/100).toString().padStart(2,'0')}:${(time%100).toString().padStart(2,'0')}`;
+                    bar.style.width = (time/6000*100) + "%";
+                } else { clearInterval(interval); location.reload(); }
+            }, 10);
+        }
+    </script>
+</body>
+</html>
